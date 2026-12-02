@@ -1,15 +1,20 @@
-// Pitch the 1 kg High-Protein Pizza — make.fun program/v1 entry.
-// Writes the pitch to /output/entry.txt (1-600 UTF-8 chars, gate-checked).
 import { mkdirSync, writeFileSync } from "node:fs";
 
+// Protein math behind the "140 g" claim (per 100 g, rounded):
+// 200 g Greek yogurt ~20 g, 200 g self-raising flour ~20 g, 1 egg ~6 g,
+// 150 g mozzarella ~36 g, 30 g Parmesan ~11 g, 150 g chicken breast ~46 g,
+// 150 g passata ~2 g — about 141 g total. Ingredient weight ~980 g ≈ 1 kg.
 const pitch =
-  "One kilo of pizza, about 140 grams of protein — and it still tastes like pizza night. " +
-  "The crust is 200 g Greek yogurt, 200 g self-raising flour and one egg, kneaded in five minutes: no yeast, no waiting. " +
-  "Spread 150 g tomato passata, then 150 g mozzarella and 30 g Parmesan until it bubbles golden. " +
-  "Top with 150 g sliced chicken breast, mushrooms and sweet red peppers. " +
-  "Bake 15 minutes at 220°C in your home oven until the edges blister. " +
-  "Soft inside, crisp underneath, cheesy all the way through — a whole kilo built to share, or to keep.";
+  "One kilo of pizza, 140 grams of protein — that still tastes like pizza " +
+  "night, not a diet. The crust comes together in five minutes: 200 g Greek " +
+  "yogurt and 200 g self-raising flour, one egg, no yeast, no waiting, " +
+  "rolled thin, baked till golden and blistered. Garlicky passata, 150 g " +
+  "bubbling mozzarella, 30 g sharp Parmesan, then 150 g herby grilled " +
+  "chicken, charred peppers and mushrooms. Fifteen minutes at 220°C in a " +
+  "home oven and it lands steaming, cheese pulling in strings. Shop-bought " +
+  "ingredients, one tray, first-timer friendly: a whole kilo of proper " +
+  "pizza carrying 140 g of protein.";
 
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", pitch, "utf8");
-console.log(`wrote /output/entry.txt (${[...pitch].length} chars)`);
+console.log(`wrote /output/entry.txt (${pitch.length} chars)`);
